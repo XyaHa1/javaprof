@@ -1,5 +1,6 @@
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 public class BookShelf implements BookCollection{
     private final Book[] books;
@@ -11,8 +12,7 @@ public class BookShelf implements BookCollection{
 
     @Override
     public void add(Book book) {
-        if (book == null)
-            throw new NullPointerException("Книга не может быть null!");
+        Objects.requireNonNull(book, "Книга не может быть null!");
         if (currentSize >= books.length)
             throw new IllegalStateException("Шкаф полон!");
 
