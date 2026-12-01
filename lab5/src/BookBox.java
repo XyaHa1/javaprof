@@ -1,5 +1,6 @@
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 public class BookBox implements BookCollection{
     private BookItem head;
@@ -14,12 +15,13 @@ public class BookBox implements BookCollection{
 
     @Override
     public void add(Book book) {
-        if (book == null)
-            throw new NullPointerException("Книга для добавления не существует");
+        Objects.requireNonNull(book, "Книга для добавления не существует");
+
+        BookItem bookItem = new BookItem(book, null);
         if (head == null) {
-            head = tail = new BookItem(book, null);
+            head = tail = bookItem;
         } else {
-            tail.setNext(new BookItem(book, null));
+            tail.setNext(bookItem);
             tail = tail.getNext();
         }
         size++;

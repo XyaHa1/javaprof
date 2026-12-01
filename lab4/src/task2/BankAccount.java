@@ -6,6 +6,7 @@ public class BankAccount extends Account {
 
     public BankAccount(int number, String owner, BigDecimal balance) {
         super(number, owner, balance);
+        validate();
     }
 
     @Override
