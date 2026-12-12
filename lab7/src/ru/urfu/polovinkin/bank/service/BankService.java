@@ -22,7 +22,7 @@ public class BankService {
         if (account == null) {
             throw new IllegalArgumentException("Счёт не может быть null.");
         }
-        isAccountNumberExists(account.getNumber());
+        validateAccountNumberUnique(account.getNumber());
 
         if (!storage.add(account)) {
             throw new BankOperationException(
