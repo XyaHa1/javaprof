@@ -72,10 +72,10 @@ public class BankService {
         return Collections.unmodifiableList(transactions);
     }
 
-    public void isAccountNumberExists(int number) {
+    public void validateAccountNumberUnique(int number) {
         for (Account existingAccount : storage) {
             if (existingAccount.getNumber() == number) {
-                throw new BankOperationException("Счёт с номером" + number + "уже существует.");
+                throw new BankOperationException("Счёт с номером " + number + " уже существует.");
             }
         }
     }

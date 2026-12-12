@@ -112,7 +112,7 @@ public class ConsoleApplication {
         int number = io.readInt("номер счёта");
         if (number == 0) return null;
 
-        bankService.isAccountNumberExists(number);
+        bankService.validateAccountNumberUnique(number);
 
         String owner = io.readString("ФИО владельца");
         if (owner == null) return null;
