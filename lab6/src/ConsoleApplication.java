@@ -223,7 +223,7 @@ public class ConsoleApplication {
             return;
         }
         Collections.sort(transactions);
-        System.out.println("— Транзакции отсортированы по сумме (по возрастанию):");
+        System.out.println("— Транзакции отсортированы по сумме (по убыванию):");
         printTransactions();
     }
 
